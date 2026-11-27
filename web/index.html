@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scope" class="hidden">
+    <!-- black body with two lens openings -->
+    <svg id="mask" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+            <filter id="wide" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="40"/></filter>
+            <!-- one merged view: shading follows the outer edge of both lenses together -->
+            <mask id="holes">
+                <rect width="100%" height="100%" fill="#fff"/>
+                <g filter="url(#soft)"><circle id="hL" fill="#000"/><circle id="hR" fill="#000"/></g>
+            </mask>
+            <mask id="inner">
+                <rect width="100%" height="100%" fill="#fff"/>
+                <g filter="url(#wide)"><circle id="iL" fill="#000"/><circle id="iR" fill="#000"/></g>
+            </mask>
+            <mask id="ring">
+                <rect width="100%" height="100%" fill="#000"/>
+                <g filter="url(#soft)"><circle id="rL" fill="#fff"/><circle id="rR" fill="#fff"/></g>
+            </mask>
+        </defs>
+        <g mask="url(#ring)"><rect width="100%" height="100%" fill="#000" opacity="0.7" mask="url(#inner)"/></g>
+        <rect width="100%" height="100%" fill="#030304" mask="url(#holes)"/>
+    </svg>
+
+    <div id="hud">
+        <div id="compass">
+            <div class="tape-wrap"><div id="tape"></div></div>
+            <div class="caret"></div>
+            <div id="heading">000°</div>
+        </div>
+
+        <svg id="reticle" viewBox="-100 -100 200 200"></svg>
+
+        <div id="zoombar"><div class="track"><i id="zoomFill"></i></div><div class="lbl" id="zMax"></div><div class="lbl min" id="zMin"></div></div>
+        <div id="pitch">+0.0°</div>
+
+        <div id="readout">
+            <div class="cell left"><small id="modeLbl"></small><b id="mode">DAG</b></div>
+            <div class="cell mid"><b id="mag">2.0×</b><div id="breath"><i></i></div></div>
+            <div class="cell right" id="rf"><small id="rfLbl"></small><b id="dist">---</b><small id="kind"></small></div>
+        </div>
+    </div>
+
+    <div id="hints"></div>
+    <div id="black"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
